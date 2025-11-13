@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Contact a Department</title>
+  <link rel="stylesheet" href="https://unpkg.com/mvp.css">
+  <style> body { max-width: 800px; margin: 40px auto; } </style>
+</head>
+<body>
+  <h1>Contact a Department</h1>
+  <form method="post" action="/contact">
+    <label>To (department/owner)
+      <select name="to_contact_id" required>
+        <option value="">-- Select --</option>
+        {% for c in contacts %}
+          <option value="{{ c.id }}" {% if selected_id==c.id %}selected{% endif %}>
+            {{ c.role }} ({{ c.email }})
+          </option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>Subject
+      <input type="text" name="subject" value="{{ subject_prefill }}" required>
+    </label>
+
+    <label>Your email (optional)
+      <input type="email" name="user_email" value="{{ user_email_prefill }}">
+    </label>
+
+    <label>Message
+      <textarea name="message" rows="6" required>{{ message_prefill }}</textarea>
+    </label>
+
+    <button type="submit">Send</button>
+    <a href="/">Back to chatbot</a>
+  </form>
+</body>
+</html>

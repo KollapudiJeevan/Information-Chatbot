@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>UMKC Info Chatbot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <style>
+    :root{
+      --umkc-blue:#0051BA; --umkc-gold:#FFC425; --bg:#f7f8fa; --card:#ffffff; --text:#111;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif; background:var(--bg); color:var(--text);}
+    header{background:var(--umkc-blue); color:#fff; padding:16px 24px; display:flex; align-items:center; justify-content:space-between}
+    header h1{margin:0; font-size:20px; letter-spacing:.5px}
+    header nav a{color:#fff; text-decoration:none; margin-left:16px; opacity:.9}
+    header nav a:hover{opacity:1}
+    .hero{ padding:48px 20px; text-align:center; background:linear-gradient(180deg,#0051BA 0%,#0f3e86 100%); color:#fff; }
+    .hero h2{margin:0; font-size:36px}
+    .hero p{opacity:.95; margin-top:8px}
+    .wrap{max-width:1000px; margin:0 auto; padding:20px}
+    .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:-40px}
+    .card{background:var(--card); padding:16px; border-radius:16px; box-shadow:0 6px 16px rgba(0,0,0,.08); border:1px solid #e9edf3}
+    .card h3{margin:8px 0 6px}
+
+    .chatbox{max-width:760px; margin:24px auto; background:var(--card); border-radius:16px; border:1px solid #e9edf3; box-shadow:0 6px 16px rgba(0,0,0,.08)}
+    .chat-head{padding:12px 16px; border-bottom:1px solid #eef2f7; display:flex; justify-content:space-between; align-items:center}
+    .chat-head h3{margin:0; font-size:18px}
+    .badge{background:var(--umkc-gold); color:#111; border-radius:999px; padding:3px 10px; font-size:12px}
+
+    .chipbar{display:flex; gap:8px; flex-wrap:wrap; padding:10px 16px 12px}
+    .chip{background:#eef3ff; color:#123; border:1px solid #dbe5ff; padding:6px 10px; border-radius:999px; font-size:12px; cursor:pointer}
+    .chip:hover{filter:brightness(.97)}
+
+    #chat{padding:16px; height:360px; overflow:auto}
+    .row{margin:8px 0; display:flex}
+    .row.me{justify-content:flex-end}
+    .bubble{max-width:70%; padding:10px 12px; border-radius:14px; background:#f2f5fb; border:1px solid #e6ebf2; line-height:1.35}
+    .row.me .bubble{background:#e9f2ff; border-color:#d6e8ff}
+
+    .input{display:flex; gap:8px; padding:12px; border-top:1px solid #eef2f7}
+    .input input{flex:1; padding:12px; border-radius:10px; border:1px solid #cfd7e3; outline:none}
+    .input button{padding:12px 18px; border:0; background:var(--umkc-blue); color:white; border-radius:10px; cursor:pointer}
+    .input button:hover{filter:brightness(.95)}
+
+    .btn{padding:8px 12px; border-radius:8px; background:#0d6efd; color:#fff; text-decoration:none; display:inline-block}
+    .btn:hover{filter:brightness(.95)}
+
+    footer{padding:24px; text-align:center; color:#666}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>UMKC • Student Help</h1>
+    
+  </header>
+
+  <section class="hero" role="banner" aria-label="UMKC Student Help">
+    <h2>Welcome to UMKC Student Help</h2>
+    <p>Find quick answers about campus life, services, and support.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="cards" aria-hidden="true">
+      <div class="card"><h3>Hours</h3><p>Library, labs, and offices—updated regularly.</p></div>
+      <div class="card"><h3>Parking</h3><p>Permits, fines, and campus parking map.</p></div>
+      <div class="card"><h3>Technology</h3><p>Wi-Fi setup, accounts, and password resets.</p></div>
+    </div>
+
+    <div class="chatbox" role="region" aria-label="UMKC Info Chatbot">
+      <div class="chat-head">
+        <h3>Ask the Info Chatbot</h3>
+        <span class="badge">beta</span>
+      </div>
+
+      <!-- Quick suggestion chips -->
+      <div class="chipbar">
+        <!-- Chips with data-q will send that text to the bot -->
+        <span class="chip" data-q="library hours today">Library hours</span>
+        <span class="chip" data-q="parking permit payment">Parking permit</span>
+        <span class="chip" data-q="wifi password reset">Wi-Fi reset</span>
+        <!-- This chip opens the contact form directly (handled in add.js) -->
+        <span class="chip" data-chip="report">Report an issue</span>
+      </div>
+
+      <div id="chat" aria-live="polite"></div>
+
+      <div class="input">
+        <input id="box" placeholder="Ask a question… e.g., 'parking fine payment'" autocomplete="off" />
+        <button id="send" type="button">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>&copy; 2025 UMKC Student Help (demo)</footer>
+
+  <!-- External JS that handles:
+       - sending/receiving chat
+       - rendering Contact button when `contact_url` is present
+       - chips:
+          * [data-q] -> sends preset question
+          * [data-chip="report"] -> opens /contact
+  -->
+  <script src="/static/add.js"></script>
+</body>
+</html>
